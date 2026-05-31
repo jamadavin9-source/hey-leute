@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scary Page</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background-image: url("https://static.wikia.nocookie.net/e8451b44-5672-4943-9172-729200ac361c/scale-to-width/755");
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  animation: shake 0.3s infinite;
+}
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  animation: flicker 0.2s infinite;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.8; }
+  50% { opacity: 0.3; }
+  100% { opacity: 0.9; }
+}
+
+@keyframes shake {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(5px,-5px); }
+  50% { transform: translate(-5px,5px); }
+  75% { transform: translate(5px,5px); }
+  100% { transform: translate(0,0); }
+}
+</style>
+</head>
+<body>
+<div class="overlay"></div>
+
+<audio id="scream" autoplay>
+  <source src="scream.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+window.onload = () => {
+  const audio = document.getElementById("scream");
+  audio.play().catch(()=>{});
+};
+</script>
+
+</body>
+</html>
